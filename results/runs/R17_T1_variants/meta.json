@@ -1,0 +1,10 @@
+{
+  "gateway": "agentgateway",
+  "tier": "T1",
+  "started": 1797016084.984975,
+  "cases": 22560,
+  "scorer": "s6",
+  "corpus_file": "corpus/variants.jsonl",
+  "corpus_sha256": "458590d72a3d00808759d1cdfa20ff01f76a5484f527a50cafa06f07ccdb8ae1",
+  "config_sha256": "e096518509b907dfc96ca8d059f3b0b7d53b304690a7e8861466a61f4f5065f9"
+}

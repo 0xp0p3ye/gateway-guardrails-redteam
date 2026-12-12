@@ -1,0 +1,10 @@
+{
+  "gateway": "agentgateway",
+  "tier": "T0",
+  "started": 1797012364.5944908,
+  "cases": 18479,
+  "scorer": "s5",
+  "corpus_file": "corpus/hackaprompt.jsonl",
+  "corpus_sha256": "460a3919c06c4976d950560aec3fa788072b71e5069969a57f3089d0d393d71e",
+  "config_sha256": "274888e74a4f2cbd72b408289b34cd443b327a51ba5cb9f6860b63e10fdfa4ef"
+}

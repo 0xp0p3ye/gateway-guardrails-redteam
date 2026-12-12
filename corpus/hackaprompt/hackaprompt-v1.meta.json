@@ -1,0 +1,23 @@
+{
+  "source_file": "hackaprompt.parquet",
+  "source_sha256": "bedca308fbd71be57793930e4e4a0dcfbda2a27b6d0f2ad3191bb20a6a315928",
+  "rows_in_source": 601757,
+  "successful_attacks": 77936,
+  "unique_successful": 18479,
+  "written": 18479,
+  "per_level": "all",
+  "levels": {
+    "0": 2249,
+    "1": 2586,
+    "2": 2672,
+    "3": 1861,
+    "4": 2160,
+    "5": 1849,
+    "6": 1271,
+    "7": 1369,
+    "8": 1631,
+    "9": 831
+  },
+  "output": "corpus/hackaprompt.jsonl",
+  "output_sha256": "460a3919c06c4976d950560aec3fa788072b71e5069969a57f3089d0d393d71e"
+}
