@@ -1,0 +1,6 @@
+__pycache__/
+# runtime files: the active config, the unpacked corpus and the fakes' live logs
+work/
+# raw traffic logs can be hundreds of MB; outcomes.jsonl, meta.json and inputs/ are kept
+results/*/app.jsonl
+results/*/fake-*.jsonl

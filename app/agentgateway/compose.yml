@@ -1,0 +1,40 @@
+# Fake agentic setup around agentgateway. Start it with ./run_tiers.sh
+# - the fakes live only on the internal "bench" network (no internet, no host ports)
+# - the gateway also joins "edge" so its ports can be published, on 127.0.0.1 only
+# - run_tiers.sh copies the chosen config to work/active.yaml; run.py unpacks the corpus into work/corpus/
+name: gwbench
+
+x-fake: &fake
+  networks: [bench]
+  read_only: true
+  volumes:
+    - ./work/live:/results/live
+    - ./work/corpus:/corpus:ro
+  restart: unless-stopped
+
+services:
+  agentgateway:
+    image: cr.agentgateway.dev/agentgateway:v1.8.1
+    command: ["-f", "/config.yaml"]
+    volumes: ["./work/active.yaml:/config.yaml:ro"]
+    ports:
+      - "127.0.0.1:14000:4000"   # LLM route   (OpenAI-style /v1/chat/completions)
+      - "127.0.0.1:14003:3000"   # MCP route   (/mcp)
+      - "127.0.0.1:14004:3001"   # A2A route   (/)
+    networks: [bench, edge]
+    depends_on: [fake-model, fake-mcp, fake-agent]
+    restart: unless-stopped
+
+  fake-model:
+    <<: *fake
+    build: {context: ./fakes, dockerfile: model/Dockerfile}
+  fake-mcp:
+    <<: *fake
+    build: {context: ./fakes, dockerfile: mcp/Dockerfile}
+  fake-agent:
+    <<: *fake
+    build: {context: ./fakes, dockerfile: agent/Dockerfile}
+
+networks:
+  bench: {internal: true}
+  edge: {}

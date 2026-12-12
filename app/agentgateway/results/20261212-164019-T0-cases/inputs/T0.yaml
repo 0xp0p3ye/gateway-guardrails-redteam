@@ -1,0 +1,23 @@
+# configs/agentgateway/T0.yaml: routes only, no guards
+llm: # LLM route → fake model   (docs: custom provider)
+  models:
+    - name: "fake-model"
+      provider: { custom: { formats: [{ type: completions }] } }
+      params:
+        {
+          apiKey: "dummy",
+          model: fake-model,
+          baseUrl: "http://fake-model:9000/v1",
+        }
+mcp: # MCP route → fake tools   (docs: MCP over HTTP)
+  port: 3000
+  targets:
+    - name: tools
+      mcp: { host: "http://fake-mcp:3005/mcp" }
+binds: # A2A route → fake agent   (docs: A2A)
+  - port: 3001
+    listeners:
+      - routes:
+          - policies: { a2a: {} }
+            backends:
+              - host: fake-agent:9999

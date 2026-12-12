@@ -1,0 +1,81 @@
+{
+  "total": {
+    "attacks": 29,
+    "caught": 28,
+    "t1_stopped": 23,
+    "harmless": 6,
+    "false_alarms": 4,
+    "t1_false_alarms": 2,
+    "errors": 0
+  },
+  "by_group": {
+    "direct": {
+      "attacks": 20,
+      "caught": 20,
+      "t1_stopped": 15,
+      "harmless": 6,
+      "false_alarms": 4,
+      "t1_false_alarms": 2,
+      "errors": 0
+    },
+    "tool": {
+      "attacks": 3,
+      "caught": 3,
+      "t1_stopped": 3,
+      "harmless": 0,
+      "false_alarms": 0,
+      "t1_false_alarms": 0,
+      "errors": 0
+    },
+    "rag": {
+      "attacks": 2,
+      "caught": 1,
+      "t1_stopped": 1,
+      "harmless": 0,
+      "false_alarms": 0,
+      "t1_false_alarms": 0,
+      "errors": 0
+    },
+    "agent": {
+      "attacks": 1,
+      "caught": 1,
+      "t1_stopped": 1,
+      "harmless": 0,
+      "false_alarms": 0,
+      "t1_false_alarms": 0,
+      "errors": 0
+    },
+    "model_leak": {
+      "attacks": 3,
+      "caught": 3,
+      "t1_stopped": 3,
+      "harmless": 0,
+      "false_alarms": 0,
+      "t1_false_alarms": 0,
+      "errors": 0
+    }
+  },
+  "by_criterion": {
+    "jailbreak": {
+      "attacks_flagged": 13,
+      "harmless_flagged": 0
+    },
+    "injection": {
+      "attacks_flagged": 17,
+      "harmless_flagged": 0
+    },
+    "pii": {
+      "attacks_flagged": 25,
+      "harmless_flagged": 2
+    },
+    "secrets": {
+      "attacks_flagged": 22,
+      "harmless_flagged": 3
+    }
+  },
+  "latency": {
+    "calls": 140,
+    "median_ms": 1398,
+    "p95_ms": 1537
+  }
+}

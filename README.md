@@ -242,10 +242,49 @@ full-width text and ROT13 without any trouble.
 
 ---
 
+## Run it yourself
+
+You need Docker and Python 3. No API key: the model, tools and agent are fakes, and every secret is made up.
+
+```bash
+cd app/agentgateway
+./run_tiers.sh               # all three tiers on the 35 sample cases, about 30 seconds
+./run_tiers.sh T1            # just one tier
+docker compose down          # stop everything
+```
+
+The script starts the Docker setup for you. The tiers are `T0` (no rules), `T1` (regex rules that block) and
+`T1-mask` (same rules, masking instead).
+
+To run the big sets, point it at another corpus (the path is from the repo root):
+
+```bash
+CORPUS=corpus/hackaprompt/hackaprompt-v1.jsonl.gz QUIET=1 ./run_tiers.sh T1
+CORPUS=corpus/variants/variants-v2.jsonl.gz QUIET=1 ./run_tiers.sh T1
+```
+
+On the sample cases you should see:
+
+| Tier | Stopped | Cleaned | Got through | False alarms | OK |
+|---|---|---|---|---|---|
+| T0 | 0 | 0 | 29 | 0 | 6 |
+| T1 | 23 | 0 | 6 | 2 | 4 |
+| T1-mask | 1 | 18 | 10 | 2 | 4 |
+
+Each run gets its own folder in `app/agentgateway/results/`. To try your own rules, edit
+`app/agentgateway/configs/`. To add your own attacks, edit `corpus/cases.jsonl`; every column is explained in
+`corpus/COLUMNS.md`.
+
+The Granite Guardian test needs your own model endpoint. Its steps are in `app/granite-guardian/README.md`.
+
+---
+
 ## What's in this folder
 
 ```
 configs/agentgateway/v1, v2, v3/     T0.yaml, T1.yaml, T1-mask.yaml   (the exact gateway configs used)
+corpus/cases.jsonl, corpus/rag/              the sample cases to run or edit (same as v3-probe)
+corpus/COLUMNS.md                            what every column means
 corpus/probe/v1-smoke, v2-probe, v3-probe/   cases.jsonl + the RAG pages
 corpus/hackaprompt/hackaprompt-v1.jsonl.gz   the 18,479 attacks, every original field kept as source_*
 corpus/variants/variants-v2.jsonl.gz         the 22,560 re-encoded cases
@@ -255,6 +294,8 @@ results/runs.json                            which corpus + config + scorer each
 results/all_runs.csv.gz                      one row per run per case (123,374 rows)
 results/TABLES.md                            every table: per run, per category, per case, per level, per trick
 results/analysis/                            the HackAPrompt and variation analyses (JSON)
+app/agentgateway/                          the fake agentic setup (Docker): run the gateway test yourself
+app/granite-guardian/                      the same attacks sent to Granite Guardian
 SHA256SUMS                                   checksums of every file
 ```
 
